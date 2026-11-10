@@ -7,4 +7,5 @@ description: "<strong>Módulo:</strong> Programación y Automatización en Siste
 
 - # [Sintaxis básica](ud1_1_sintaxis_basica.md)
 - # [Estructuras](ud1_2_estructuras.md)
+- # [Retos](retos.md)
 
