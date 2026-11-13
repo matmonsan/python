@@ -33,12 +33,12 @@ Los retos de cada tema están clasificados por dificultad: baja, media y alta.
    - [Dificultad media](#funciones-dificultad-media)
    - [Dificultad alta](#funciones-dificultad-alta)
 6. [Ficheros](#6-ficheros)
-   - [Dificultad baja](#ficheros-dificultad-baja)
    - [Dificultad media](#ficheros-dificultad-media)
 7. [Repaso](#7-repaso)
    - [Dificultad baja](#repaso-dificultad-baja)
    - [Dificultad media](#repaso-dificultad-media)
    - [Dificultad alta](#repaso-dificultad-alta)
+   - [Simulacro de examen](#repaso-simulacro-de-examen)
 
 ---
 
@@ -3764,7 +3764,7 @@ Las listas tras borrar en cada lista las palabras de listas posteriores:
 
 [⬆ Volver al índice](#índice)
 
-En estos ejercicios el programa crea un fichero HTML (y, en el último apartado,
+En este ejercicio el programa crea un fichero HTML (y, en el último apartado,
 también un fichero CSS). Abra el fichero generado en el navegador para ver el
 resultado y revise su código fuente.
 
@@ -3774,61 +3774,6 @@ resultado y revise su código fuente.
 > with open("pagina.html", "w", encoding="utf-8") as fichero:
 >     print("<p>¡Hola, mundo!</p>", file=fichero)
 > ```
-
----
-
-### Ficheros: dificultad baja
-
-[⬆ Volver al índice](#índice)
-
-#### ¡Hola, mundo! sin estilo
-
-##### Apartado 1
-
-Escriba un programa que genere una página web que salude al mundo. Basta con
-la etiqueta `<p>`:
-
-```html
-<p>¡Hola, mundo!</p>
-```
-
-> **Nota:** Es posible que el navegador muestre `Â¡Hola, mundo!`: no sabe que el
-> fichero está escrito en UTF-8. Lo arreglará en el ejercicio siguiente.
-
-##### Apartado 2
-
-Mejore el programa anterior añadiendo las etiquetas mínimas para que el
-carácter `¡` se vea correctamente (la página todavía no tiene que ser válida):
-
-```html
-<html>
-<head>
-  <meta charset="utf-8">
-</head>
-<body>
-  <p>¡Hola, mundo!</p>
-</body>
-</html>
-```
-
-##### Apartado 3
-
-Mejore el programa anterior para que la página sea válida y se vea bien en
-móviles (`DOCTYPE`, idioma, título y `meta viewport`):
-
-```html
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <title>Ejercicio Ficheros (1) A-3</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
-  <p>¡Hola, mundo!</p>
-</body>
-</html>
-```
 
 ---
 
@@ -4201,8 +4146,225 @@ Gracias por jugar conmigo.
 
 ---
 
-[⬆ Volver al índice](#índice) · [⌂ Volver al inicio](index.md)
+### Repaso: simulacro de examen
+
+[⬆ Volver al índice](#índice)
+
+Ejercicios con el formato de un examen práctico breve. Cada uno combina
+varios temas del curso y se resuelve en un único programa.
+
+En todos se valora, además de que el programa funcione:
+
+- Usar las **funciones** que pide el enunciado.
+- **Validar** los datos que escribe el usuario.
+- Respetar el formato de los mensajes de los ejemplos.
+
+#### Simulacro 1: corrector de exámenes tipo test
+
+Un examen tipo test tiene 10 preguntas con cuatro opciones. La plantilla de
+respuestas correctas se guarda en el programa:
+
+```python
+PLANTILLA = "ABCDABCDAB"
+```
+
+Escriba un programa que pregunte cuántos alumnos hay y, para cada uno, pida
+su nombre y sus respuestas (un guion `-` indica una pregunta en blanco). Las
+respuestas deben tener exactamente 10 caracteres; si no, se vuelven a pedir.
+
+Cada acierto suma 1 punto, cada fallo resta 0.25 y las preguntas en blanco no
+puntúan. Al final, el programa escribe la nota de cada alumno, la nota media
+con dos decimales y el alumno con la mejor nota.
+
+```text
+CORRECTOR DE EXÁMENES
+¿Cuántos alumnos hay? 3
+Nombre: Lucía
+Respuestas: ABCDABCDAB
+Nombre: Hugo
+Respuestas: ABCD
+Debe escribir 10 respuestas. Respuestas: ABCDABCD--
+Nombre: Sara
+Respuestas: ABDDACCDBB
+
+Lucía: 10.0
+Hugo: 8.0
+Sara: 6.25
+Nota media: 8.08
+Mejor nota: Lucía
+```
+
+**Funciones obligatorias:** `pedir_respuestas()` (devuelve una cadena de 10
+caracteres) y `corregir(respuestas)` (devuelve la nota).
+
+| Criterio | Puntos |
+| --- | --- |
+| Pedir los datos y validar la longitud | 3 |
+| Corrección con aciertos, fallos y blancos | 4 |
+| Nota media y mejor nota | 3 |
+
+#### Simulacro 2: temperaturas de la semana
+
+Escriba un programa que pida la temperatura máxima de cada día de la semana y
+las guarde en una lista. Si el usuario no escribe un número, se le vuelve a
+pedir. Después escribe la temperatura media con un decimal, el día más
+caluroso, el día más frío y los días que han superado la media.
+
+```text
+TEMPERATURAS DE LA SEMANA
+Temperatura del lunes: 18.5
+Temperatura del martes: veinte
+Escriba un número. Temperatura del martes: 20
+Temperatura del miércoles: 22.5
+Temperatura del jueves: 19
+Temperatura del viernes: 17.5
+Temperatura del sábado: 21
+Temperatura del domingo: 23
+
+Temperatura media: 20.2 ºC
+Día más caluroso: domingo (23.0 ºC)
+Día más frío: viernes (17.5 ºC)
+Días por encima de la media: miércoles, sábado, domingo
+```
+
+> **Pista:** Guarde los nombres de los días en otra lista, en el mismo orden
+> que las temperaturas.
+
+**Funciones obligatorias:** `pedir_numero(mensaje)` (repite la pregunta hasta
+que se escriba un número) y `media(lista)`.
+
+| Criterio | Puntos |
+| --- | --- |
+| Pedir las temperaturas con validación | 3 |
+| Temperatura media | 2 |
+| Día más caluroso y más frío | 3 |
+| Días por encima de la media | 2 |
+
+#### Simulacro 3: comprobador de direcciones IP
+
+Escriba un programa que pida direcciones IPv4 hasta que el usuario escriba una
+línea vacía. Para cada dirección indica si es válida y, si no lo es, el
+motivo. Una dirección es válida si tiene cuatro números enteros entre 0 y 255
+separados por puntos.
+
+Si la dirección es válida, el programa indica también su clase según el primer
+número (A: 0-127, B: 128-191, C: 192-223, D: 224-239, E: 240-255) y si es
+privada (empieza por `10.`, por `192.168.` o por `172.` seguido de un número
+entre 16 y 31).
+
+```text
+COMPROBADOR DE DIRECCIONES IP
+Dirección (vacía para terminar): 10.0.0
+No es válida: debe tener 4 números separados por puntos.
+Dirección (vacía para terminar): 192.168.1.300
+No es válida: 300 no está entre 0 y 255.
+Dirección (vacía para terminar): 172.20.5.1
+Válida. Clase B, privada.
+Dirección (vacía para terminar): 8.8.8.8
+Válida. Clase A, pública.
+Dirección (vacía para terminar):
+Programa terminado.
+```
+
+> **Pista:** `"192.168.1.300".split(".")` devuelve
+> `["192", "168", "1", "300"]`, y `"12a".isdigit()` devuelve `False`.
+
+**Funciones obligatorias:** `comprobar_ip(texto)` (devuelve un mensaje de
+error o una cadena vacía si es válida) y `clase_ip(primer_numero)`.
+
+| Criterio | Puntos |
+| --- | --- |
+| Bucle hasta línea vacía | 1 |
+| Validación con el motivo del error | 4 |
+| Clase de la dirección | 2.5 |
+| Dirección privada o pública | 2.5 |
+
+#### Simulacro 4: temporada de un equipo
+
+Escriba un programa que pida el nombre de un equipo y después los resultados
+de sus partidos con el formato `goles a favor-goles en contra` (por ejemplo,
+`3-1`), hasta que el usuario escriba una línea vacía. Si un resultado no tiene
+ese formato, se avisa y no se cuenta.
+
+Al terminar, el programa escribe los partidos jugados, ganados, empatados y
+perdidos, los puntos (3 por victoria y 1 por empate) y los goles a favor y en
+contra.
+
+```text
+TEMPORADA
+Nombre del equipo: Leones
+Resultado (vacío para terminar): 3-1
+Resultado (vacío para terminar): 0-0
+Resultado (vacío para terminar): 3_1
+Formato incorrecto. Escriba, por ejemplo, 3-1.
+Resultado (vacío para terminar): 1-2
+Resultado (vacío para terminar): 2-0
+Resultado (vacío para terminar):
+
+Leones ha jugado 4 partidos: 2 ganados, 1 empatados y 1 perdidos.
+Puntos: 7
+Goles a favor: 6. Goles en contra: 3.
+```
+
+**Funciones obligatorias:** `leer_resultado(texto)` (devuelve una tupla con
+los dos números, o `None` si el formato no es correcto) y
+`puntos(goles_favor, goles_contra)`.
+
+| Criterio | Puntos |
+| --- | --- |
+| Bucle hasta línea vacía | 1.5 |
+| Validación del formato | 3 |
+| Partidos ganados, empatados y perdidos | 2.5 |
+| Puntos y goles | 3 |
+
+#### Simulacro 5: butacas de una sala pequeña
+
+Una sala tiene 3 filas de 5 butacas. Su estado se guarda en una lista de
+listas, donde `"L"` es una butaca libre y `"X"` una ocupada. Cada entrada
+cuesta 7 €.
+
+Escriba un programa que pida reservas (fila y butaca) hasta que el usuario
+escriba 0 como fila. Si la fila o la butaca no existen, o la butaca ya está
+ocupada, se avisa. Al terminar, el programa muestra la sala y la recaudación.
+
+```text
+RESERVA DE BUTACAS
+Fila (0 para terminar): 2
+Butaca: 3
+Reservada la butaca 3 de la fila 2.
+Fila (0 para terminar): 2
+Butaca: 3
+Esa butaca ya está ocupada.
+Fila (0 para terminar): 4
+Esa fila no existe.
+Fila (0 para terminar): 1
+Butaca: 5
+Reservada la butaca 5 de la fila 1.
+Fila (0 para terminar): 0
+
+    1 2 3 4 5
+ 1  L L L L X
+ 2  L L X L L
+ 3  L L L L L
+
+Entradas vendidas: 2. Recaudación: 14 €
+```
+
+**Funciones obligatorias:** `crear_sala(filas, butacas)` (devuelve la lista de
+listas con todas las butacas libres) y `mostrar_sala(sala)`.
+
+| Criterio | Puntos |
+| --- | --- |
+| Crear la sala | 2 |
+| Bucle de reservas con todas las comprobaciones | 4 |
+| Mostrar la sala | 2.5 |
+| Entradas vendidas y recaudación | 1.5 |
 
 ---
+
+> La mayoría de estos ejercicios están adaptados del curso
+> [Introducción a la programación con Python](https://www.mclibre.org/consultar/python/)
+> de Bartolomé Sintes Marco (mclibre.org), distribuido bajo licencia
+> [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 [⬆ Volver al índice](#índice) · [⌂ Volver al inicio](index.md)
