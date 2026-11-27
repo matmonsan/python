@@ -4360,6 +4360,60 @@ listas con todas las butacas libres) y `mostrar_sala(sala)`.
 | Mostrar la sala | 2.5 |
 | Entradas vendidas y recaudación | 1.5 |
 
+#### Simulacro 6: herramientas de texto
+
+Escriba un programa que pida una frase y después muestre un menú que se
+repite hasta que el usuario elige salir. Cada opción llama a una función que
+recibe la frase y devuelve el resultado:
+
+1. **Pasar a mayúsculas.**
+2. **Contar palabras.**
+3. **Contar vocales** (sin tildes, da igual que sean mayúsculas o
+   minúsculas).
+4. **Escribir al revés.**
+5. **Salir.**
+
+Si el usuario elige una opción que no existe, el programa avisa.
+
+```text
+HERRAMIENTAS DE TEXTO
+Escriba una frase: Hola mundo desde Python
+
+1. Pasar a mayúsculas
+2. Contar palabras
+3. Contar vocales
+4. Escribir al revés
+5. Salir
+Opción: 1
+HOLA MUNDO DESDE PYTHON
+
+Opción: 2
+La frase tiene 4 palabras.
+
+Opción: 3
+La frase tiene 7 vocales.
+
+Opción: 4
+nohtyP edsed odnum aloH
+
+Opción: 7
+Opción no válida.
+
+Opción: 5
+¡Hasta pronto!
+```
+
+**Funciones obligatorias:** `mayusculas(frase)`, `contar_palabras(frase)`,
+`contar_vocales(frase)` y `al_reves(frase)`.
+
+| Criterio | Puntos |
+| --- | --- |
+| Menú que se repite y opción no válida | 3 |
+| Pasar a mayúsculas | 1.5 |
+| Contar palabras | 1.5 |
+| Contar vocales | 2 |
+| Escribir al revés | 2 |
+
 ---
 
 > La mayoría de estos ejercicios están adaptados del curso
