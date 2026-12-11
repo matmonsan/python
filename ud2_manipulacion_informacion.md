@@ -83,20 +83,40 @@ print("Error: disco lleno", file=sys.stderr)
 
 Dentro de una cadena formateada (`f"..."`), lo que va después de `:` indica cómo mostrar el valor. Su forma general es `{valor:relleno alineación anchura .precisión tipo}`; todas las partes son opcionales.
 
-| Especificación | Significado | Ejemplo | Resultado |
-| --- | --- | --- | --- |
-| `:10` | Anchura mínima de 10 caracteres | `f"{'pan':10}\|"` | `pan       \|` |
-| `:<10` | Alinear a la izquierda | `f"{'pan':<10}\|"` | `pan       \|` |
-| `:>10` | Alinear a la derecha | `f"{'pan':>10}\|"` | `       pan\|` |
-| `:^10` | Centrar | `f"{'pan':^10}\|"` | `   pan    \|` |
-| `:*^10` | Centrar rellenando con `*` | `f"{'pan':*^10}"` | `***pan****` |
-| `:05d` | Entero con ceros a la izquierda | `f"{7:05d}"` | `00007` |
-| `:,` | Separador de miles | `f"{1234567:,}"` | `1,234,567` |
-| `:.1%` | Porcentaje con un decimal | `f"{0.256:.1%}"` | `25.6%` |
-| `:b`, `:o`, `:x` | Binario, octal, hexadecimal | `f"{255:b}"` | `11111111` |
-| `:08b` | Binario de 8 cifras | `f"{10:08b}"` | `00001010` |
-| `:e` | Notación científica | `f"{1500:e}"` | `1.500000e+03` |
-| `=` tras el nombre | Muestra expresión y valor (depuración) | `f"{total=}"` | `total=42` |
+| Especificación | Significado |
+| --- | --- |
+| `:10` | Anchura mínima de 10 caracteres. |
+| `:<10` | Alinear a la izquierda. |
+| `:>10` | Alinear a la derecha. |
+| `:^10` | Centrar. |
+| `:*^10` | Centrar rellenando con `*`. |
+| `:05d` | Entero con ceros a la izquierda. |
+| `:,` | Separador de miles. |
+| `:.1%` | Porcentaje con un decimal. |
+| `:b`, `:o`, `:x` | Binario, octal y hexadecimal. |
+| `:08b` | Binario de 8 cifras. |
+| `:e` | Notación científica. |
+| `=` tras el nombre | Muestra la expresión y su valor (útil para depurar). |
+
+Ejemplos (los corchetes solo sirven para ver dónde empieza y acaba el texto):
+
+```python
+total = 42
+print(f"[{'pan':10}]")      # [pan       ]
+print(f"[{'pan':<10}]")     # [pan       ]
+print(f"[{'pan':>10}]")     # [       pan]
+print(f"[{'pan':^10}]")     # [   pan    ]
+print(f"{'pan':*^10}")      # ***pan****
+print(f"{7:05d}")           # 00007
+print(f"{1234567:,}")       # 1,234,567
+print(f"{0.256:.1%}")       # 25.6%
+print(f"{255:b}")           # 11111111
+print(f"{255:o}")           # 377
+print(f"{255:x}")           # ff
+print(f"{10:08b}")          # 00001010
+print(f"{1500:e}")          # 1.500000e+03
+print(f"{total=}")          # total=42
+```
 
 Las especificaciones permiten construir tablas alineadas:
 
@@ -768,7 +788,7 @@ Anclas y alternativas
 | `^` | Principio de la cadena (o de línea, con `re.MULTILINE`). |
 | `$` | Final de la cadena (o de línea). |
 | `\b` | Límite de palabra. |
-| `a\|b` | `a` o `b`. |
+| <code>a&#124;b</code> | `a` o `b`. |
 | `( )` | Agrupa y captura lo que coincide. |
 | `(?P<nombre> )` | Grupo con nombre. |
 | `(?: )` | Agrupa sin capturar. |
@@ -782,7 +802,7 @@ Ejemplos:
 | `^[a-z][a-z0-9_]{2,15}$` | Nombre de usuario Linux | `ada_01` | `1ada`, `Ad` |
 | `^\d{1,3}(\.\d{1,3}){3}$` | Formato de IPv4 | `10.0.0.1` | `10.0.1` |
 | `^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$` | Dirección MAC | `00:1A:2b:3C:4d:5E` | `00-1A-2B-3C-4D-5E` |
-| `\.(log\|txt)$` | Termina en `.log` o `.txt` | `error.log` | `log.csv` |
+| <code>\.(log&#124;txt)$</code> | Termina en `.log` o `.txt` | `error.log` | `log.csv` |
 
 ### 5.3 Funciones del módulo `re`
 
