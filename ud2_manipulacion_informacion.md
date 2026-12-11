@@ -158,7 +158,12 @@ print(f"[{25:10}]")
 [        25]
 ```
 
-`'pan'` ocupa 3 caracteres y se le añaden 7 espacios hasta llegar a 10. Fíjate en que el texto queda a la izquierda y el número a la derecha: es lo que hace Python si no se le indica otra cosa.
+`'pan'` ocupa 3 caracteres y se le añaden 7 espacios hasta llegar a 10. Si no se indica la alineación, Python usa una por defecto según el tipo de dato:
+
+| Tipo de dato | Alineación por defecto |
+| --- | --- |
+| Texto (`str`) | Izquierda |
+| Números (`int`, `float`) | Derecha |
 
 #### Alineación
 
