@@ -48,174 +48,437 @@ Al terminar la unidad serás capaz de:
 
 [⬆ Volver al índice](#índice)
 
-Un programa se comunica con el exterior mediante flujos. Python abre tres automáticamente:
+Casi todos los programas siguen el mismo esquema: reciben datos (entrada), hacen algo con ellos y muestran un resultado (salida). En la UD1 ya usaste las dos herramientas básicas:
 
-| Flujo | Objeto | Uso habitual |
-| --- | --- | --- |
-| Entrada estándar | `sys.stdin` | Lo que lee `input()`: el teclado o lo que llega por una tubería. |
-| Salida estándar | `sys.stdout` | Lo que escribe `print()`: resultados normales. |
-| Salida de errores | `sys.stderr` | Mensajes de error y avisos, separados de los resultados. |
+- `input()` para pedir un dato al usuario por teclado.
+- `print()` para mostrar un resultado en la pantalla.
 
-Separar resultados y errores es importante en administración de sistemas: al redirigir la salida de un script a un fichero (`python informe.py > informe.txt`), los errores siguen apareciendo en la terminal.
+En este apartado aprenderás a sacar más partido a `print()`, a mostrar los resultados bien ordenados y a dar datos a un programa sin usar `input()`.
 
-### 2.1 Parámetros de `print()`
+### 2.1 Más opciones de `print()`
 
-`print()` acepta parámetros con nombre que cambian cómo escribe:
-
-| Parámetro | Valor por defecto | Qué controla |
-| --- | --- | --- |
-| `sep` | `" "` | Texto que se coloca entre los valores. |
-| `end` | `"\n"` | Texto que se escribe al final. |
-| `file` | `sys.stdout` | Flujo o fichero donde se escribe. |
-| `flush` | `False` | Si se vacía el búfer inmediatamente. |
+Hasta ahora has usado `print()` así:
 
 ```python
-import sys
-
-print("192", "168", "1", "10", sep=".")    # 192.168.1.10
-print("Cargando", end="")
-print("...", end="")
-print(" hecho")                             # Cargando... hecho
-print("Error: disco lleno", file=sys.stderr)
-```
-
-### 2.2 Especificaciones de formato
-
-Dentro de una cadena formateada (`f"..."`), lo que va después de `:` indica cómo mostrar el valor. Su forma general es `{valor:relleno alineación anchura .precisión tipo}`; todas las partes son opcionales.
-
-| Especificación | Significado |
-| --- | --- |
-| `:10` | Anchura mínima de 10 caracteres. |
-| `:<10` | Alinear a la izquierda. |
-| `:>10` | Alinear a la derecha. |
-| `:^10` | Centrar. |
-| `:*^10` | Centrar rellenando con `*`. |
-| `:05d` | Entero con ceros a la izquierda. |
-| `:,` | Separador de miles. |
-| `:.1%` | Porcentaje con un decimal. |
-| `:b`, `:o`, `:x` | Binario, octal y hexadecimal. |
-| `:08b` | Binario de 8 cifras. |
-| `:e` | Notación científica. |
-| `=` tras el nombre | Muestra la expresión y su valor (útil para depurar). |
-
-Ejemplos (los corchetes solo sirven para ver dónde empieza y acaba el texto):
-
-```python
-total = 42
-print(f"[{'pan':10}]")      # [pan       ]
-print(f"[{'pan':<10}]")     # [pan       ]
-print(f"[{'pan':>10}]")     # [       pan]
-print(f"[{'pan':^10}]")     # [   pan    ]
-print(f"{'pan':*^10}")      # ***pan****
-print(f"{7:05d}")           # 00007
-print(f"{1234567:,}")       # 1,234,567
-print(f"{0.256:.1%}")       # 25.6%
-print(f"{255:b}")           # 11111111
-print(f"{255:o}")           # 377
-print(f"{255:x}")           # ff
-print(f"{10:08b}")          # 00001010
-print(f"{1500:e}")          # 1.500000e+03
-print(f"{total=}")          # total=42
-```
-
-Las especificaciones permiten construir tablas alineadas:
-
-```python
-servicios = [("ssh", 22, 0.993), ("http", 80, 0.9871), ("dns", 53, 1.0)]
-
-print(f"{'Servicio':<10}{'Puerto':>8}{'Disponib.':>12}")
-print("-" * 30)
-for nombre, puerto, disponibilidad in servicios:
-    print(f"{nombre:<10}{puerto:>8}{disponibilidad:>12.2%}")
+print("Hola", "Ada")
 ```
 
 ```text
-Servicio    Puerto   Disponib.
-------------------------------
-ssh             22      99.30%
-http            80      98.71%
-dns             53     100.00%
+Hola Ada
 ```
 
-> La anchura y la precisión también pueden venir de variables: `f"{valor:>{ancho}.{decimales}f}"`.
+Fíjate en dos cosas que `print()` hace sin que se lo pidas:
 
-### 2.3 Argumentos de la línea de órdenes: `sys.argv`
+1. Pone un espacio entre cada valor (entre `"Hola"` y `"Ada"`).
+2. Al terminar, salta a la línea siguiente.
 
-Muchos scripts de sistemas no preguntan nada con `input()`: reciben los datos al lanzarse. `sys.argv` es una lista de cadenas; la posición `0` es el nombre del script y las siguientes, los argumentos.
+Las dos cosas se pueden cambiar con dos parámetros: `sep` y `end`. Se escriben dentro de los paréntesis, después de los valores, con la forma `nombre=valor`.
+
+#### `sep`: qué se pone entre los valores
+
+`sep` (de separador) indica qué texto se coloca entre un valor y el siguiente. Si no lo escribes, vale `" "` (un espacio).
+
+```python
+print("192", "168", "1", "10")
+print("192", "168", "1", "10", sep=".")
+print("ana", "luis", "berta", sep=", ")
+print("a", "b", "c", sep="")
+```
+
+```text
+192 168 1 10
+192.168.1.10
+ana, luis, berta
+abc
+```
+
+En la última línea, `sep=""` (una cadena vacía) hace que los valores salgan pegados.
+
+#### `end`: qué se pone al final
+
+`end` indica qué texto se escribe al terminar. Si no lo escribes, vale `"\n"`, que es el salto de línea. Si lo cambias, el siguiente `print()` continúa en la misma línea:
+
+```python
+print("Cargando", end="")
+print("...", end="")
+print(" hecho")
+```
+
+```text
+Cargando... hecho
+```
+
+Es útil, por ejemplo, para mostrar varios valores de un bucle en una sola línea:
+
+```python
+for numero in range(1, 6):
+    print(numero, end=" ")
+print()   # un print() vacío solo salta de línea
+```
+
+```text
+1 2 3 4 5
+```
+
+#### Resumen
+
+| Parámetro | Valor si no lo escribes | Para qué sirve |
+| --- | --- | --- |
+| `sep` | `" "` (un espacio) | Texto que se pone entre los valores. |
+| `end` | `"\n"` (salto de línea) | Texto que se pone al final. |
+
+### 2.2 Mostrar los datos con formato
+
+En la UD1 viste las cadenas formateadas (las que empiezan por `f`) y el formato `:.2f` para mostrar dos decimales:
+
+```python
+precio = 12.5
+print(f"Precio: {precio:.2f} €")
+```
+
+```text
+Precio: 12.50 €
+```
+
+Lo que va después de los dos puntos `:` dentro de las llaves se llama especificación de formato. Le dice a Python cómo mostrar el valor, sin cambiar el valor guardado en la variable. Además de los decimales, permite controlar la anchura, la alineación y otras cosas. Las vemos una a una.
+
+En los ejemplos se ponen corchetes `[` `]` alrededor del valor solo para que se vea dónde empiezan y acaban los espacios.
+
+#### Anchura
+
+Un número después de los dos puntos indica cuántos caracteres debe ocupar como mínimo el valor. Si el valor es más corto, se rellena con espacios:
+
+```python
+print(f"[{'pan':10}]")
+print(f"[{25:10}]")
+```
+
+```text
+[pan       ]
+[        25]
+```
+
+`'pan'` ocupa 3 caracteres y se le añaden 7 espacios hasta llegar a 10. Fíjate en que el texto queda a la izquierda y el número a la derecha: es lo que hace Python si no se le indica otra cosa.
+
+#### Alineación
+
+Antes de la anchura se puede poner un símbolo para elegir dónde se coloca el valor:
+
+| Símbolo | Alineación | Ejemplo | Resultado |
+| --- | --- | --- | --- |
+| `<` | Izquierda | `f"[{'pan':<10}]"` | `[pan       ]` |
+| `>` | Derecha | `f"[{'pan':>10}]"` | `[       pan]` |
+| `^` | Centro | `f"[{'pan':^10}]"` | `[   pan    ]` |
+
+Una forma de recordarlo: el símbolo apunta hacia el lado al que se pega el texto.
+
+#### Relleno
+
+Por defecto el hueco se rellena con espacios. Para usar otro carácter, se escribe justo antes del símbolo de alineación:
+
+```python
+print(f"{'MENÚ':*^20}")
+print(f"{'Total':.<15}{'25 €':.>10}")
+```
+
+```text
+********MENÚ********
+Total................25 €
+```
+
+#### Decimales y anchura juntos
+
+Se pueden combinar: primero la anchura y después los decimales. `:8.2f` significa "ocupa 8 caracteres y muestra 2 decimales":
+
+```python
+print(f"[{3.14159:8.2f}]")
+print(f"[{120.5:8.2f}]")
+```
+
+```text
+[    3.14]
+[  120.50]
+```
+
+Así los números quedan alineados por la coma decimal, uno debajo de otro.
+
+#### Ceros a la izquierda
+
+Si la anchura empieza por `0`, el hueco se rellena con ceros. La `d` indica que es un número entero:
+
+```python
+print(f"{7:03d}")
+print(f"Fichero_{42:05d}.log")
+```
+
+```text
+007
+Fichero_00042.log
+```
+
+#### Separador de miles y porcentaje
+
+```python
+print(f"{1234567:,}")      # una coma cada tres cifras
+print(f"{0.256:.1%}")      # multiplica por 100 y añade %
+```
+
+```text
+1,234,567
+25.6%
+```
+
+#### Binario, octal y hexadecimal
+
+Muy útil en redes y sistemas. `b` muestra el número en binario, `o` en octal y `x` en hexadecimal:
+
+```python
+print(f"{255:b}")     # binario
+print(f"{255:o}")     # octal
+print(f"{255:x}")     # hexadecimal
+print(f"{10:08b}")    # binario con 8 cifras, rellenando con ceros
+```
+
+```text
+11111111
+377
+ff
+00001010
+```
+
+#### Resumen de formatos
+
+| Formato | Qué hace | Ejemplo | Resultado |
+| --- | --- | --- | --- |
+| `:10` | Ocupa al menos 10 caracteres | `f"{'pan':10}"` | `pan` y 7 espacios |
+| `:<10` `:>10` `:^10` | Alinea a la izquierda, derecha o centro | `f"{'pan':>10}"` | 7 espacios y `pan` |
+| `:*^10` | Centra rellenando con `*` | `f"{'pan':*^10}"` | `***pan****` |
+| `:.2f` | Dos decimales | `f"{3.14159:.2f}"` | `3.14` |
+| `:8.2f` | 8 caracteres y dos decimales | `f"{3.14159:8.2f}"` | 4 espacios y `3.14` |
+| `:03d` | Entero con ceros a la izquierda | `f"{7:03d}"` | `007` |
+| `:,` | Separador de miles | `f"{1234567:,}"` | `1,234,567` |
+| `:.1%` | Porcentaje con un decimal | `f"{0.256:.1%}"` | `25.6%` |
+| `:b` `:o` `:x` | Binario, octal, hexadecimal | `f"{255:x}"` | `ff` |
+
+#### Ejemplo: una tabla bien alineada
+
+Con estos formatos se pueden mostrar datos en columnas. Cada columna usa siempre la misma anchura, tanto en la cabecera como en las filas:
+
+```python
+print(f"{'Servicio':<10}{'Puerto':>8}")
+print("-" * 18)
+print(f"{'ssh':<10}{22:>8}")
+print(f"{'http':<10}{80:>8}")
+print(f"{'https':<10}{443:>8}")
+```
+
+```text
+Servicio    Puerto
+------------------
+ssh             22
+http            80
+https          443
+```
+
+La primera columna mide 10 caracteres y está alineada a la izquierda (los textos se leen mejor así). La segunda mide 8 y está alineada a la derecha (los números se comparan mejor así). `"-" * 18` repite el guion 18 veces, que es la suma de las dos anchuras.
+
+### 2.3 Dar datos a un programa al ejecutarlo
+
+Hasta ahora, cuando un programa necesitaba un dato, lo pedía con `input()` y esperaba a que el usuario lo escribiera. Hay otra forma: escribir los datos en la terminal a la vez que se lanza el programa. Se llaman argumentos de la línea de órdenes y los usan casi todas las órdenes del sistema. Por ejemplo, en `ping 8.8.8.8`, el texto `8.8.8.8` es un argumento de la orden `ping`.
+
+Esto es muy práctico en administración de sistemas, porque un programa que no hace preguntas se puede ejecutar de forma automática, por ejemplo cada noche.
+
+#### Cómo ejecutar un programa con argumentos
+
+Abre la terminal de Visual Studio Code (menú Terminal > Nuevo terminal), colócate en la carpeta del programa y escribe `python`, el nombre del fichero y, separados por espacios, los argumentos:
+
+```text
+python saludo.py Ada 3
+```
+
+Aquí `Ada` y `3` son los dos argumentos. En Linux puede que tengas que escribir `python3` en lugar de `python`.
+
+#### Leer los argumentos: `sys.argv`
+
+Dentro del programa, los argumentos están en una lista llamada `sys.argv`. Para usarla hay que importar el módulo `sys` al principio. Este programa solo muestra lo que contiene la lista:
+
+```python
+# ver_argumentos.py
+import sys
+
+print(sys.argv)
+```
+
+```text
+python ver_argumentos.py Ada 3
+['ver_argumentos.py', 'Ada', '3']
+```
+
+Fíjate en tres cosas:
+
+1. La posición `0` no es un argumento: es el nombre del programa. El primer argumento está en `sys.argv[1]`, el segundo en `sys.argv[2]`, etc.
+2. Todos los argumentos son cadenas, igual que lo que devuelve `input()`. El `3` llega como `'3'` y, para usarlo como número, hay que convertirlo con `int()`.
+3. `len(sys.argv)` dice cuántos elementos hay. Como el nombre del programa también cuenta, con dos argumentos vale `3`.
+
+#### Un ejemplo completo
 
 ```python
 # saludo.py
 import sys
 
+nombre = sys.argv[1]
+veces = int(sys.argv[2])
 
-def main():
-    if len(sys.argv) != 3:
-        print("Uso: python saludo.py NOMBRE VECES", file=sys.stderr)
-        sys.exit(1)
-
-    nombre = sys.argv[1]
-    veces = int(sys.argv[2])
-    for _ in range(veces):
-        print(f"Hola, {nombre}")
-
-
-if __name__ == "__main__":
-    main()
+for _ in range(veces):
+    print(f"Hola, {nombre}")
 ```
 
 ```text
-$ python saludo.py Ada 2
+python saludo.py Ada 3
+Hola, Ada
 Hola, Ada
 Hola, Ada
 ```
 
-`sys.exit(codigo)` termina el programa devolviendo un código de salida al sistema operativo: `0` indica éxito y cualquier otro valor, error. Los scripts de shell y las tareas programadas usan ese código para saber si algo falló.
+#### Comprobar que se han escrito los argumentos
 
-Para programas con muchas opciones (`-v`, `--salida fichero`, ayuda automática) se usa el módulo estándar [`argparse`](https://docs.python.org/es/3/library/argparse.html):
+Si se ejecuta `python saludo.py` sin argumentos, `sys.argv` solo contiene `['saludo.py']` y `sys.argv[1]` provoca un `IndexError`. Lo correcto es comprobar antes cuántos argumentos hay y, si faltan, explicar cómo se usa el programa y terminar:
 
 ```python
-import argparse
+# saludo.py
+import sys
 
-parser = argparse.ArgumentParser(description="Cuenta líneas de un fichero")
-parser.add_argument("fichero")
-parser.add_argument("-v", "--verbose", action="store_true", help="muestra detalles")
-args = parser.parse_args()
+if len(sys.argv) != 3:
+    print("Uso: python saludo.py NOMBRE VECES")
+    sys.exit(1)
 
-print(args.fichero, args.verbose)
+nombre = sys.argv[1]
+veces = int(sys.argv[2])
+
+for _ in range(veces):
+    print(f"Hola, {nombre}")
 ```
 
-`python contar.py -h` muestra una ayuda generada automáticamente.
+```text
+python saludo.py
+Uso: python saludo.py NOMBRE VECES
+```
 
-### 2.4 Leer de la entrada estándar
+`sys.exit()` termina el programa en ese momento, sin ejecutar nada más. El número entre paréntesis es el código de salida, un aviso que el programa deja al sistema operativo al terminar:
 
-`sys.stdin` se puede recorrer línea a línea. Así un script puede procesar la salida de otro programa mediante una tubería:
+| Código | Significado |
+| --- | --- |
+| `0` | Todo ha ido bien. Es el valor que se usa si el programa termina normalmente. |
+| Otro número (normalmente `1`) | Ha habido un error. |
+
+El usuario no ve este número, pero sí lo leen los scripts y las tareas programadas que lanzan el programa, para saber si ha funcionado.
+
+### 2.4 Mensajes de error: `sys.stderr`
+
+Un programa puede escribir en dos sitios distintos, aunque los dos se vean en la terminal:
+
+| Nombre | Para qué se usa | Cómo se escribe |
+| --- | --- | --- |
+| Salida estándar | Los resultados normales del programa. | `print("...")` |
+| Salida de errores | Los mensajes de error y los avisos. | `print("...", file=sys.stderr)` |
+
+Mientras solo mires la pantalla no notarás la diferencia. Se nota al guardar la salida de un programa en un fichero con `>`:
+
+```text
+python saludo.py Ada 2 > resultado.txt
+```
+
+El símbolo `>` hace que lo que el programa escribe con `print()` vaya al fichero `resultado.txt` en vez de a la pantalla. Lo que se escribe en `sys.stderr` no se guarda en el fichero: sigue apareciendo en la pantalla. Así el fichero contiene solo resultados y los errores no pasan desapercibidos.
+
+Por eso, el mensaje de uso del ejemplo anterior queda mejor así:
+
+```python
+if len(sys.argv) != 3:
+    print("Uso: python saludo.py NOMBRE VECES", file=sys.stderr)
+    sys.exit(1)
+```
+
+Regla práctica: los resultados, con `print()` normal; los errores, con `file=sys.stderr`.
+
+### 2.5 Encadenar programas con una tubería
+
+En la terminal, el símbolo `|` (tubería) conecta dos órdenes: lo que escribe la primera se convierte en la entrada de la segunda. Por ejemplo, en Linux, `ls | sort` lista los ficheros y se los pasa a `sort`, que los ordena.
+
+Un programa de Python también puede recibir datos por una tubería. Para leerlos se recorre `sys.stdin` (la entrada estándar) con un `for`, que entrega una línea en cada vuelta:
 
 ```python
 # mayusculas.py
 import sys
 
 for linea in sys.stdin:
-    print(linea.rstrip("\n").upper())
+    linea = linea.rstrip("\n")   # quita el salto de línea del final
+    print(linea.upper())
 ```
 
 ```text
-$ echo "hola mundo" | python mayusculas.py
+echo hola mundo | python mayusculas.py
 HOLA MUNDO
 ```
 
+`echo hola mundo` escribe `hola mundo`, la tubería se lo pasa a `mayusculas.py` y este lo muestra en mayúsculas. Cada línea leída termina en un salto de línea (`"\n"`); `rstrip("\n")` lo quita para que `print()` no deje una línea en blanco de más.
+
+Si ejecutas `python mayusculas.py` sin tubería, el programa espera a que escribas líneas con el teclado. Para indicar que has terminado pulsa `Ctrl+D` en Linux o `Ctrl+Z` seguido de Intro en Windows.
+
 ### Actividades 2
 
-#### Actividad 1: ticket alineado
+#### Actividad 1: tabla de multiplicar en una línea
 
-A partir de una lista de tuplas `(producto, unidades, precio_unitario)`, muestra un ticket con tres columnas alineadas (producto a la izquierda, unidades y total a la derecha, con dos decimales) y una línea final con el total general. El nombre del producto ocupa 15 caracteres como mínimo.
+Pide un número y muestra su tabla de multiplicar del 1 al 10 en una sola línea, separando los resultados con ` | `. Usa `end` en `print()`.
 
-#### Actividad 2: conversor de bases
+```text
+Número: 3
+3 | 6 | 9 | 12 | 15 | 18 | 21 | 24 | 27 | 30 |
+```
 
-Escribe un script que reciba un número entero como argumento (`python bases.py 200`) y muestre su valor en decimal, binario (8 cifras con ceros a la izquierda), octal y hexadecimal. Si no se pasa ningún argumento o no es un entero, muestra el uso en `sys.stderr` y termina con código `1`.
+#### Actividad 2: ticket alineado
 
-#### Actividad 3: máscara de red
+Muestra un ticket de compra con tres productos. Cada fila tiene el producto (15 caracteres, alineado a la izquierda), las unidades (5 caracteres, a la derecha) y el importe (10 caracteres, a la derecha, con dos decimales). Termina con una línea de guiones y el total.
 
-Pide un prefijo de red entre `0` y `32` (por ejemplo, `24`) y muestra la máscara en binario agrupada en cuatro octetos (`11111111.11111111.11111111.00000000`) y en decimal (`255.255.255.0`). Usa `sep` en `print()` para unir los octetos.
+```text
+Producto           Uds    Importe
+---------------------------------
+Pan                  2       1.70
+Leche                6       7.20
+Huevos               1       2.50
+---------------------------------
+TOTAL                       11.40
+```
+
+#### Actividad 3: conversor de bases
+
+Escribe `bases.py`, que reciba un número entero como argumento y lo muestre en decimal, binario (con 8 cifras), octal y hexadecimal.
+
+```text
+python bases.py 200
+Decimal:      200
+Binario:      11001000
+Octal:        310
+Hexadecimal:  c8
+```
+
+Si no se escribe el argumento, muestra el mensaje de uso en `sys.stderr` y termina con `sys.exit(1)`.
+
+#### Actividad 4: máscara de red
+
+Escribe `mascara.py`, que reciba como argumento un prefijo de red entre `0` y `32` y muestre la máscara en binario y en decimal.
+
+```text
+python mascara.py 24
+Binario: 11111111.11111111.11111111.00000000
+Decimal: 255.255.255.0
+```
+
+Pistas:
+
+1. Construye una cadena de 32 caracteres con tantos `"1"` como indique el prefijo y el resto `"0"`: `"1" * prefijo + "0" * (32 - prefijo)`.
+2. Córtala en cuatro trozos de 8 caracteres con rebanadas: `[0:8]`, `[8:16]`, `[16:24]` y `[24:32]`.
+3. `int(trozo, 2)` convierte un trozo binario a decimal.
+4. Usa `sep="."` en `print()` para unir los cuatro octetos.
 
 ---
 
