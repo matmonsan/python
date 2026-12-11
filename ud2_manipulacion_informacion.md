@@ -407,7 +407,7 @@ Regla práctica: los resultados, con `print()` normal; los errores, con `file=sy
 
 ### 2.5 Encadenar programas con una tubería
 
-En la terminal, el símbolo `|` (tubería) conecta dos órdenes: lo que escribe la primera se convierte en la entrada de la segunda. Por ejemplo, en Linux, `ls | sort` lista los ficheros y se los pasa a `sort`, que los ordena.
+En la terminal, el símbolo <code>&#124;</code> (tubería) conecta dos órdenes: lo que escribe la primera se convierte en la entrada de la segunda. Por ejemplo, en Linux, <code>ls &#124; sort</code> lista los ficheros y se los pasa a `sort`, que los ordena.
 
 Un programa de Python también puede recibir datos por una tubería. Para leerlos se recorre `sys.stdin` (la entrada estándar) con un `for`, que entrega una línea en cada vuelta:
 
@@ -433,7 +433,7 @@ Si ejecutas `python mayusculas.py` sin tubería, el programa espera a que escrib
 
 #### Actividad 1: tabla de multiplicar en una línea
 
-Pide un número y muestra su tabla de multiplicar del 1 al 10 en una sola línea, separando los resultados con ` | `. Usa `end` en `print()`.
+Pide un número y muestra su tabla de multiplicar del 1 al 10 en una sola línea, separando los resultados con una barra vertical (<code>&#124;</code>) entre espacios. Usa `end` en `print()`.
 
 ```text
 Número: 3
